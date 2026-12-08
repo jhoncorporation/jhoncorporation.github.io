@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="fr">
+
+  <!-- PARAMÈTRES DE LA PAGE — titre, référencement et fichiers CSS/JS -->
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <meta content="J-Corporation ASBL — Production audiovisuelle belge : Contact." name="description"/>
+    <title>Contact | J-Corporation</title>
+    <link href="assets/media/logo-jcorp.webp" rel="icon" type="image/webp"/>
+    <link href="assets/style.css" rel="stylesheet"/>
+    <script defer="" src="assets/config.js"></script>
+    <script defer="" src="assets/site.js"></script>
+  </head>
+  <body>
+
+    <!-- ÉCRAN DE CHARGEMENT — logo -->
+    <div aria-hidden="true" class="loader">
+      <span>J<em>-</em>CORPORATION</span>
+    </div>
+    <a class="skip" href="#main">Aller au contenu</a>
+
+    <!-- MENU PRINCIPAL — liens de navigation sur ordinateur -->
+    <nav class="nav">
+      <a class="brand" href="index.html">J<em>-</em>CORPORATION</a>
+      <div class="links">
+        <a href="index.html">Accueil</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="services.html">Nos services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="productions.html">Nos productions</a>
+        <a aria-current="page" href="contact.html">Contact</a>
+      </div>
+      <button aria-expanded="false" aria-label="Ouvrir le menu" class="mobile">☰</button>
+    </nav>
+
+    <!-- MENU MOBILE — navigation sur smartphone -->
+    <dialog class="drawer">
+      <button aria-label="Fermer" class="close">×</button>
+      <a class="brand" href="index.html">J<em>-</em>CORPORATION</a>
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="services.html">Nos services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="productions.html">Nos productions</a>
+      <a aria-current="page" href="contact.html">Contact</a>
+    </dialog>
+
+    <!-- CONTENU PRINCIPAL DE LA PAGE -->
+    <main id="main">
+
+      <!-- CONTACT — accès direct au formulaire et aux coordonnées -->
+      <section class="contact-grid contact-direct">
+        <h1 class="contact-title">TRAVAILLONS <em>ENSEMBLE.</em></h1>
+        <div>
+          <div class="eyebrow">01 / Votre projet</div>
+          <h2>PARLONS DE <em>VOS IDÉES.</em></h2>
+          <p>Présentez-nous votre projet et construisons ensemble une réalisation à la hauteur de vos ambitions.</p>
+
+          <!-- FORMULAIRE — champs et envoi gérés par site.js -->
+          <form id="contact-form">
+            <div class="fields">
+              <label class="">
+                Prénom *
+                <input name="first" required="" type="text"/>
+              </label>
+              <label class="">
+                Nom *
+                <input name="last" required="" type="text"/>
+              </label>
+              <label class="">
+                Adresse e-mail *
+                <input name="email" required="" type="email"/>
+              </label>
+              <label class="">
+                Téléphone
+                <input name="phone" type="tel"/>
+              </label>
+              <label class="wide">
+                Entreprise / Organisation
+                <input name="company" type="text"/>
+              </label>
+              <label class="wide">
+                Type de demande *
+                <select name="type" required="">
+                  <option value="">Sélectionnez une prestation</option>
+                  <option>Publicité</option>
+                  <option>Production vidéo</option>
+                  <option>Photographie</option>
+                  <option>Événementiel</option>
+                  <option>UGC &amp; réseaux sociaux</option>
+                  <option>Postproduction</option>
+                  <option>Partenariat / Sponsoring</option>
+                  <option>RIFFLE</option>
+                  <option>Autre demande</option>
+                </select>
+              </label>
+              <label>
+                Budget estimé
+                <select name="budget">
+                  <option>À déterminer</option>
+                  <option>Moins de 500 €</option>
+                  <option>500 – 1 000 €</option>
+                  <option>1 000 – 2 500 €</option>
+                  <option>2 500 – 5 000 €</option>
+                  <option>Plus de 5 000 €</option>
+                </select>
+              </label>
+              <label>
+                Date souhaitée
+                <input name="date" type="date"/>
+              </label>
+              <label class="wide">
+                Votre projet *
+                <textarea name="message" required="" rows="6"></textarea>
+              </label>
+              <label class="wide consent">
+                <input name="consent" required="" type="checkbox"/>
+                J’accepte que mes informations soient utilisées pour traiter ma demande. La politique de confidentialité reste à finaliser.
+              </label>
+              <div class="wide">
+                <button class="cta" type="submit">Envoyer ma demande ↗</button>
+                <p id="form-status" role="status">Mode démonstration : aucun envoi réel.</p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- COORDONNÉES ET PARTENARIATS -->
+        <aside>
+          <div class="eyebrow">02 / Nos coordonnées</div>
+          <h2>RESTONS EN <em>CONTACT.</em></h2>
+          <div class="info">
+            <strong>Adresse e-mail</strong>
+            <p id="email-info">À intégrer</p>
+          </div>
+          <div class="info">
+            <strong>Localisation</strong>
+            <p>Bruxelles, Belgique</p>
+          </div>
+          <div class="info">
+            <strong>J-Corporation ASBL</strong>
+            <p>Production audiovisuelle et création visuelle.</p>
+          </div>
+          <!-- RÉSEAUX SOCIAUX — liens et boutons encadrés en rouge -->
+          <div class="contact-socials">
+            <a href="https://www.instagram.com/j_corporation/">Instagram ↗</a>
+            <a href="https://www.youtube.com/@J-Corporation" id="youtube-link">YouTube ↗</a>
+          </div>
+          <div class="card">
+            <h3>DEVENONS PARTENAIRES.</h3>
+            <p>Vous souhaitez soutenir RIFFLE ou collaborer avec la J-Corporation ?</p>
+            <button class="cta" id="partner-btn">Proposer un partenariat</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- PIED DE PAGE — coordonnées, réseaux sociaux et mentions légales -->
+    <footer class="contact-footer">
+      <strong class="footer-brand">J-CORPORATION ASBL</strong>
+      <span>Bruxelles • Belgique</span>
+      <a class="contact-social-link" href="https://www.instagram.com/j_corporation/">Instagram</a>
+      <button class="legal" data-media="legal">Mentions légales / Confidentialité</button>
+      <span>© J-Corporation</span>
+    </footer>
+
+    <!-- LECTEUR IMMERSIF — fenêtre vidéo, photo et informations -->
+    <dialog class="media-dialog">
+      <div class="modal-head">
+        <h3></h3>
+        <button aria-label="Fermer" class="close">×</button>
+      </div>
+      <div class="modal-content"></div>
+      <div class="modal-controls" hidden="">
+        <button class="outline prev">← Précédent</button>
+        <button class="outline next">Suivant →</button>
+      </div>
+    </dialog>
+  </body>
+</html>

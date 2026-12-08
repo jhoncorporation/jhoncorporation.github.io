@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+
+  <!-- PARAMÈTRES DE LA PAGE — titre, référencement et fichiers CSS/JS -->
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <meta content="J-Corporation ASBL — Production audiovisuelle belge : Portfolio." name="description"/>
+    <title>Portfolio | J-Corporation</title>
+    <link href="assets/media/logo-jcorp.webp" rel="icon" type="image/webp"/>
+    <link href="assets/style.css" rel="stylesheet"/>
+    <script defer="" src="assets/config.js"></script>
+    <script defer="" src="assets/site.js"></script>
+  </head>
+  <body>
+
+    <!-- ÉCRAN DE CHARGEMENT — logo -->
+    <div aria-hidden="true" class="loader">
+      <span>J<em>-</em>CORPORATION</span>
+    </div>
+    <a class="skip" href="#main">Aller au contenu</a>
+
+    <!-- MENU PRINCIPAL — liens de navigation sur ordinateur -->
+    <nav class="nav">
+      <a class="brand" href="index.html">J<em>-</em>CORPORATION</a>
+      <div class="links">
+        <a href="index.html">Accueil</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="services.html">Nos services</a>
+        <a aria-current="page" href="portfolio.html">Portfolio</a>
+        <a href="productions.html">Nos productions</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button aria-expanded="false" aria-label="Ouvrir le menu" class="mobile">☰</button>
+    </nav>
+
+    <!-- MENU MOBILE — navigation sur smartphone -->
+    <dialog class="drawer">
+      <button aria-label="Fermer" class="close">×</button>
+      <a class="brand" href="index.html">J<em>-</em>CORPORATION</a>
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="services.html">Nos services</a>
+      <a aria-current="page" href="portfolio.html">Portfolio</a>
+      <a href="productions.html">Nos productions</a>
+      <a href="contact.html">Contact</a>
+    </dialog>
+
+    <!-- CONTENU PRINCIPAL DE LA PAGE -->
+    <main id="main">
+
+      <!-- PORTFOLIO — catégories, galerie et bouton Voir plus (contenus dans config.js) -->
+      <section class="">
+        <h1>NOS <em>RÉALISATIONS.</em></h1>
+        <div class="filters" data-portfolio="9"></div>
+        <p aria-live="polite" class="count"></p>
+        <div class="works"></div>
+        <button class="outline more" hidden="">Voir plus de réalisations +</button>
+      </section>
+
+      <!-- SECTION — Votre prochain projet -->
+      <section class="contact">
+        <div class="eyebrow">Votre prochain projet</div>
+        <h2>TRAVAILLONS <em>ENSEMBLE.</em></h2>
+        <p>Une idée ? Un projet ? Une collaboration ?</p>
+        <a class="cta" href="contact.html">Parlons de votre projet ↗</a>
+      </section>
+    </main>
+
+    <!-- PIED DE PAGE — coordonnées, réseaux sociaux et mentions légales -->
+    <footer>
+      <strong class="footer-brand">J-CORPORATION ASBL</strong>
+      <span>Bruxelles • Belgique</span>
+      <a href="https://www.instagram.com/j_corporation/">Instagram</a>
+      <button class="legal" data-media="legal">Mentions légales / Confidentialité</button>
+      <span>© J-Corporation</span>
+    </footer>
+
+    <!-- LECTEUR IMMERSIF — fenêtre vidéo, photo et informations -->
+    <dialog class="media-dialog">
+      <div class="modal-head">
+        <h3></h3>
+        <button aria-label="Fermer" class="close">×</button>
+      </div>
+      <div class="modal-content"></div>
+      <div class="modal-controls" hidden="">
+        <button class="outline prev">← Précédent</button>
+        <button class="outline next">Suivant →</button>
+      </div>
+    </dialog>
+  </body>
+</html>

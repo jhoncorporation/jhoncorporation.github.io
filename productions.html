@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fr">
+
+  <!-- PARAMÈTRES DE LA PAGE — titre, référencement et fichiers CSS/JS -->
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <meta content="J-Corporation ASBL — Production audiovisuelle belge : Nos productions." name="description"/>
+    <title>Nos productions | J-Corporation</title>
+    <link href="assets/media/logo-jcorp.webp" rel="icon" type="image/webp"/>
+    <link href="assets/style.css" rel="stylesheet"/>
+    <script defer="" src="assets/config.js"> </script>
+    <script defer="" src="assets/site.js"> </script>
+  </head>
+  <body>
+
+    <!-- ÉCRAN DE CHARGEMENT — logo -->
+    <div aria-hidden="true" class="loader">
+      <span>J<em>-</em>CORPORATION</span>
+    </div>
+    <a class="skip" href="#main">Aller au contenu</a>
+
+    <!-- MENU PRINCIPAL — liens de navigation sur ordinateur -->
+    <nav class="nav">
+      <a class="brand" href="index.html">J<em>-</em>CORPORATION</a>
+      <div class="links">
+        <a href="index.html">Accueil</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="services.html">Nos services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a aria-current="page" href="productions.html">Nos productions</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button aria-expanded="false" aria-label="Ouvrir le menu" class="mobile">☰</button>
+    </nav>
+
+    <!-- MENU MOBILE — navigation sur smartphone -->
+    <dialog class="drawer">
+      <button aria-label="Fermer" class="close">×</button>
+      <a class="brand" href="index.html">J<em>-</em>CORPORATION</a>
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="services.html">Nos services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a aria-current="page" href="productions.html">Nos productions</a>
+      <a href="contact.html">Contact</a>
+    </dialog>
+
+    <!-- CONTENU PRINCIPAL DE LA PAGE -->
+    <main id="main">
+
+      <!-- SECTION — D.E.M. CINEMATIC UNIVERS -->
+      <section class="riffle full">
+        <div class="eyebrow">D.E.M. CINEMATIC UNIVERS</div>
+        <h1>RIFFLE</h1>
+        <div class="meta">SÉRIE ORIGINALE · ACTION · THRILLER · ENQUETE</div>
+        <p>Après le meurtre de sa femme, un agent secret laissé pour compte décide de faire justice lui-même. Sans piste, il élimine les criminels pour être sûr d’éliminer le bon.</p>
+        <div class="actions small">
+          <button class="cta" data-media="riffle-trailer">▷ Bande-annonce</button>
+          <a class="outline" href="#riffle-details">En savoir plus ↓</a>
+        </div>
+        <span class="media-label">Visuel officiel à intégrer</span>
+      </section>
+
+      <!-- SECTION — 01 / Au cœur de la production -->
+      <section class="split alternate" id="riffle-details">
+        <div class="placeholder poster">
+          <span>Affiche officielle RIFFLE</span>
+        </div>
+        <div>
+          <div class="eyebrow">01 / Au cœur de la production</div>
+          <h2>L’UNIVERS DE <em>RIFFLE.</em></h2>
+          <p>Une série d’action et de suspense prenant place à Bruxelles. Un univers où la justice, la vengeance et les secrets se confrontent.</p>
+          <div class="facts">
+            <div>FORMAT<br/><strong>Série de fiction</strong></div>
+            <div>GENRE<br/><strong>Action / Thriller</strong></div>
+            <div>LIEU<br/><strong>Bruxelles, Belgique</strong></div>
+            <div>PRODUCTION<br/><strong>J-Corporation ASBL</strong></div>
+          </div>
+          <button class="cta" data-media="riffle-site">Découvrir la série ↗</button>
+        </div>
+      </section>
+
+      <!-- SECTION — 02 / En vidéos -->
+      <section class="">
+        <div class="eyebrow">02 / En vidéos</div>
+        <h2>DANS LES <em>COULISSES.</em></h2>
+
+        <!-- Vidéos des coulisses configurées dans config.js (stills) -->
+        <div class="grid3" id="stills"></div>
+      </section>
+
+      <!-- SECTION — 03 / J-Corporation Originals -->
+      <section class="alternate">
+        <div class="eyebrow">03 / J-Corporation Originals</div>
+        <h2>NOS PRODUCTIONS <em>ORIGINALES.</em></h2>
+
+        <!-- Productions originales générées depuis config.js (originals) -->
+        <div class="grid3" id="originals"></div>
+      </section>
+
+      <!-- SECTION — 04 / Soutenir la création indépendante -->
+      <section class="contact">
+        <div class="eyebrow">04 / Soutenir la création indépendante</div>
+        <h2>DEVENONS <em>PARTENAIRES.</em></h2>
+        <p>Vous souhaitez contribuer au développement de nos productions originales ?</p>
+        <a class="cta" href="contact.html?type=Partenariat%20%2F%20Sponsoring">Découvrir les possibilités de partenariat ↗</a>
+      </section>
+    </main>
+
+    <!-- PIED DE PAGE — coordonnées, réseaux sociaux et mentions légales -->
+    <footer>
+      <strong class="footer-brand">J-CORPORATION ASBL</strong>
+      <span>Bruxelles • Belgique</span>
+      <a href="https://www.instagram.com/j_corporation/">Instagram</a>
+      <button class="legal" data-media="legal">Mentions légales / Confidentialité</button>
+      <span>© J-Corporation</span>
+    </footer>
+
+    <!-- LECTEUR IMMERSIF — fenêtre vidéo, photo et informations -->
+    <dialog class="media-dialog">
+      <div class="modal-head">
+        <h3></h3>
+        <button aria-label="Fermer" class="close">×</button>
+      </div>
+      <div class="modal-content"></div>
+      <div class="modal-controls" hidden="">
+        <button class="outline prev">← Précédent</button>
+        <button class="outline next">Suivant →</button>
+      </div>
+    </dialog>
+  </body>
+</html>

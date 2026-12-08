@@ -1,0 +1,913 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap');
+
+/* ========== 01 — IDENTITÉ VISUELLE : couleurs, fonds et variables ========== */
+:root {
+  color-scheme: dark;
+  --red: #c51f30;
+  --bg: #080808;
+  --panel: #191919;
+  --white: #f5f5f5;
+  --muted: #b6b6b6;
+  --line: #333;
+  --duration: 650ms;
+}
+
+/* ========== 02 — BASE : structure, typographie et accessibilité ========== */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font: 400 15px/1.8 Montserrat,Arial,sans-serif;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,input,textarea,select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+  outline: 2px solid #ed5967;
+  outline-offset: 4px;
+}
+h1,h2,h3 {
+  font-family: 'Bebas Neue','Arial Narrow',Impact,sans-serif;
+  font-weight: 400;
+  line-height: 1.04;
+  letter-spacing: 1px;
+  margin: 0 0 18px;
+}
+h1 {
+  font-size: clamp(54px,8vw,112px);
+}
+h2 {
+  font-size: clamp(36px,4.6vw,60px);
+}
+h2:empty,.eyebrow:empty {
+  display: none;
+}
+h3 {
+  font-size: 30px;
+}
+em {
+  color: var(--red);
+  font-style: normal;
+}
+p {
+  color: var(--muted);
+  max-width: 740px;
+  margin: 12px 0 24px;
+}
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: #ed5967;
+  margin-bottom: 16px;
+}
+
+/* ========== 03 — MENU PRINCIPAL : logo, navigation et bouton mobile ========== */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  padding: 20px 4%;
+  background: #080808e8;
+  border-bottom: 1px solid #ffffff20;
+  backdrop-filter: blur(12px);
+  transition: background var(--duration);
+}
+.nav.scrolled {
+  background: #080808;
+}
+.brand {
+  font-weight: 700;
+  font-size: 19px;
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+.brand img {
+  max-height: 42px;
+  width: auto;
+  display: block;
+}
+.links {
+  display: flex;
+  gap: clamp(12px,1.4vw,25px);
+  align-items: center;
+}
+.links a,.nav-cta {
+  font-size: 12px;
+  white-space: nowrap;
+}
+.links a[aria-current],.drawer a[aria-current],.nav-cta,.links a:hover {
+  color: #ed5967;
+}
+.mobile {
+  display: none;
+  border: 0;
+  background: none;
+  color: white;
+  font-size: 27px;
+}
+
+/* ========== 04 — BANNIÈRES : titres et introductions ========== */
+.hero {
+  padding: 80px 7%;
+  background: linear-gradient(115deg,#080808 45%,#250d11);
+  border-bottom: 1px solid #252525;
+}
+.hero.home {
+  background: #080808;
+  text-align: center;
+  padding: 80px 6%;
+  min-height: 320px;
+}
+.home p,.contact p {
+  margin: 15px auto 28px;
+}
+.home h1 {
+  font-size: clamp(42px,6.6vw,92px);
+}
+.home .actions {
+  justify-content: center;
+}
+
+/* ========== 05 — BOUTONS ET LIENS : styles communs ========== */
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.cta,.outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  padding: 11px 19px;
+  border: 1px solid var(--red);
+  background: var(--red);
+  font-size: 12px;
+  line-height: 1.5;
+  transition: background .3s,border-color .3s;
+}
+.outline {
+  background: transparent;
+  border-color: #666;
+}
+.cta:hover {
+  background: #9e1927;
+}
+.outline:hover {
+  border-color: var(--red);
+}
+.small .cta,.small .outline {
+  padding: 6px 9px;
+  font-size: 11px;
+  min-height: 32px;
+}
+.textlink {
+  display: inline-block;
+  border-bottom: 1px solid var(--red);
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+/* ========== 06 — SECTIONS ET GRILLES : cartes et mise en page ========== */
+section {
+  padding: 65px 7%;
+}
+.alternate {
+  background: #131313;
+  border-block: 1px solid #282828;
+}
+.grid3,.grid4,.works {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+}
+.grid4 {
+  grid-template-columns: repeat(4,minmax(0,1fr));
+}
+.card {
+  display: block;
+  border: 1px solid var(--line);
+  background: #131313;
+  padding: 24px;
+  transition: transform var(--duration),border-color var(--duration);
+}
+.card:hover {
+  border-color: var(--red);
+  transform: translateY(-3px);
+}
+.card p {
+  font-size: 13px;
+  margin-bottom: 0;
+}
+
+/* ========== 07 — BLOCS À DEUX COLONNES ET VISUELS ========== */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.service {
+  padding: 35px 0;
+  border-bottom: 1px solid var(--line);
+}
+.service:nth-of-type(even) .placeholder {
+  order: 2;
+}
+.placeholder {
+  aspect-ratio: 16/10;
+  display: grid;
+  place-items: center;
+  position: relative;
+  text-align: center;
+  padding: 20px;
+  color: #aaa;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  background: linear-gradient(140deg,#30343a,#141414 55%,#38151b);
+  border: 1px solid #333;
+  overflow: hidden;
+}
+.placeholder img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.placeholder:before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 20px;
+  height: 20px;
+  border-top: 1px solid #888;
+  border-left: 1px solid #888;
+  z-index: 1;
+}
+.poster {
+  aspect-ratio: 3/4;
+  max-width: 300px;
+  width: 100%;
+  margin: auto;
+}
+.portrait {
+  aspect-ratio: 4/5;
+}
+
+/* ========== 08 — PORTFOLIO : catégories, miniatures et galerie ========== */
+.tags,.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 20px 0;
+}
+.tags span,.filters button {
+  padding: 8px 12px;
+  border: 1px solid #444;
+  color: #bbb;
+  background: #141414;
+  font-size: 12px;
+}
+.filters button.active {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+.count {
+  font-size: 12px;
+  color: #aaa;
+}
+.work {
+  padding: 0;
+  text-align: left;
+  border: 1px solid #333;
+  background: #141414;
+  color: white;
+  overflow: hidden;
+}
+.frame {
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  position: relative;
+}
+.thumb {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  transition: transform var(--duration);
+  background: linear-gradient(145deg,#42474d,#171717);
+}
+.thumb img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.work:hover .thumb {
+  transform: scale(1.075);
+}
+.play {
+  z-index: 1;
+  border: 1px solid #fff9;
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: #0006;
+}
+.work:hover .play {
+  background: var(--red);
+}
+.work .info {
+  padding: 16px;
+  min-height: 108px;
+}
+.work h3 {
+  font-size: 25px;
+  margin: 7px 0;
+}
+.work small {
+  color: #ed5967;
+  font-size: 10px;
+  text-transform: uppercase;
+}
+.work p {
+  font-size: 11px;
+  margin: 0;
+}
+.more {
+  display: block;
+  margin: 30px auto;
+}
+
+/* ========== 09 — PRODUCTIONS ORIGINALES : bannière RIFFLE et catalogue ========== */
+.riffle {
+  position: relative;
+  min-height: 370px;
+  background: linear-gradient(90deg,#080808 0%,#080808c9 32%,#08080820),radial-gradient(ellipse at 82% 45%,#71252e,#252b31 35%,#080808 78%);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+.riffle.full {
+  min-height: 550px;
+  padding-top: 115px;
+  padding-bottom: 90px;
+}
+.riffle h1,.riffle h2 {
+  font-size: clamp(85px,14vw,170px);
+  letter-spacing: 8px;
+  margin: 10px 0;
+}
+.riffle:not(.full) h2 {
+  font-size: 90px;
+}
+.riffle p {
+  max-width: 520px;
+  color: #ddd;
+}
+.meta {
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.media-label {
+  position: absolute;
+  bottom: 15px;
+  right: 18px;
+  font-size: 10px;
+  color: #bbb;
+  border: 1px solid #555;
+  padding: 4px 8px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 25px 0;
+  font-size: 11px;
+  color: #aaa;
+}
+.facts strong {
+  font-size: 14px;
+  color: #eee;
+}
+.catalog {
+  max-width: 280px;
+}
+.catalog .placeholder {
+  margin: -24px -24px 20px;
+}
+
+/* ========== 10 — MÉTHODE DE TRAVAIL ========== */
+.step {
+  border-top: 2px solid var(--red);
+}
+.step em {
+  font: 44px 'Bebas Neue',Impact,sans-serif;
+}
+
+/* ========== 11 — CONTACT : formulaire et coordonnées ========== */
+.contact {
+  text-align: center;
+  background: radial-gradient(ellipse at bottom,#401019,transparent 70%),#121212;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.contact-grid form {
+  background: #131313;
+  border: 1px solid var(--line);
+  padding: 26px;
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 14px;
+}
+.fields label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 12px;
+  color: #ddd;
+}
+.fields .wide {
+  grid-column: 1/-1;
+}
+.fields .consent {
+  flex-direction: row;
+  align-items: flex-start;
+  color: #aaa;
+}
+.fields input:not([type=checkbox]),.fields select,.fields textarea {
+  width: 100%;
+  min-width: 0;
+  background: #080808;
+  border: 1px solid #444;
+  color: #eee;
+  padding: 11px;
+  border-radius: 0;
+  font-size: 14px;
+}
+.fields input[type=checkbox] {
+  accent-color: var(--red);
+  margin-top: 5px;
+}
+.info {
+  padding: 16px 0;
+  border-bottom: 1px solid #333;
+}
+.info p {
+  margin: 5px 0;
+}
+.contact-grid aside .card {
+  margin-top: 30px;
+  border-left: 2px solid var(--red);
+}
+#form-status {
+  font-size: 12px;
+  margin: 12px 0 0;
+}
+
+/* ========== 12 — PIED DE PAGE ========== */
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 28px 7%;
+  border-top: 1px solid #333;
+  font-size: 11px;
+  color: #aaa;
+}
+.legal {
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* ========== 13 — FENÊTRES : menu mobile et lecteur média ========== */
+dialog {
+  background: #131313;
+  color: #eee;
+  border: 1px solid #444;
+}
+dialog::backdrop {
+  background: #000d;
+}
+.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(85%,380px);
+  padding: 25px;
+  position: fixed;
+  inset: 0 0 0 auto;
+}
+.drawer a {
+  display: block;
+  padding: 13px 0;
+}
+.close {
+  background: transparent;
+  color: white;
+  border: 0;
+  font-size: 28px;
+  padding: 4px 12px;
+}
+.drawer .close {
+  display: block;
+  margin-left: auto;
+}
+.media-dialog {
+  width: min(92vw,900px);
+  max-height: 90vh;
+  padding: 0;
+}
+.modal-head,.modal-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px;
+}
+.modal-head h3 {
+  margin: 0;
+}
+.modal-content {
+  padding: 0 18px 18px;
+}
+.modal-content img,.modal-content video,.modal-content iframe {
+  display: block;
+  width: 100%;
+  max-height: 65vh;
+  object-fit: contain;
+  border: 0;
+}
+.modal-content iframe {
+  aspect-ratio: 16/9;
+}
+.modal-content .placeholder {
+  aspect-ratio: 16/9;
+}
+
+/* ========== 14 — ANIMATIONS ET ACCESSIBILITÉ ========== */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background: #080808;
+  display: none;
+  place-content: center;
+  font: 700 24px Montserrat,Arial,sans-serif;
+  pointer-events: none;
+}
+.js .loader {
+  display: grid;
+  grid-auto-flow: column;
+  animation: loading .65s both;
+}
+.js .reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .7s,transform .7s;
+}
+.js .reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+.leaving main {
+  opacity: 0;
+  transition: opacity .35s;
+}
+.skip {
+  position: absolute;
+  left: 12px;
+  top: -100px;
+  z-index: 100;
+  background: #fff;
+  color: #000;
+  padding: 8px;
+}
+.skip:focus {
+  top: 12px;
+}
+[hidden] {
+  display: none!important;
+}
+@keyframes loading {
+  0% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ========== 15 — ADAPTATION AUX ÉCRANS : ordinateur, tablette et mobile ========== */
+@media(max-width:1050px) {
+  .links {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+}
+@media(max-width:700px) {
+  section {
+    padding: 40px 5%;
+  }
+  .hero {
+    padding: 50px 5%;
+  }
+  .hero.home {
+    padding: 55px 5%;
+  }
+  .grid3,.grid4,.works {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .split,.contact-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+  .service:nth-of-type(even) .placeholder {
+    order: 0;
+  }
+  .card {
+    padding: 17px;
+  }
+  .catalog .placeholder {
+    margin: -17px -17px 15px;
+  }
+  .riffle.full {
+    min-height: 460px;
+    padding: 70px 5%;
+  }
+  .small .cta,.small .outline {
+    min-height: 44px;
+  }
+  .nav {
+    padding: 12px 5%;
+  }
+  .contact-grid form {
+    padding: 18px;
+  }
+  .work .info {
+    padding: 12px;
+  }
+  .work h3 {
+    font-size: 21px;
+  }
+}
+@media(max-width:380px) {
+  .fields,.works,.grid3 {
+    grid-template-columns: 1fr;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation: none!important;
+    transition: none!important;
+    scroll-behavior: auto!important;
+  }
+  .js .loader {
+    display: none;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Logo officiel — symbole et nom */
+.brand,.drawer .brand,.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.brand .official-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex: none;
+}
+.footer-brand .official-logo {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.js .loader {
+  grid-auto-flow: row;
+  justify-items: center;
+  gap: 10px;
+}
+.loader .official-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+.loader em {
+  display: contents;
+}
+@media(max-width:1250px) {
+  .links {
+    display: none;
+  }
+  .mobile {
+    display: block;
+  }
+}
+/* Accueil plein écran — sans sections ni pied de page */
+.landing .nav {
+  position: absolute;
+  inset: 0 0 auto;
+  background: linear-gradient(180deg,#000a,transparent);
+  backdrop-filter: none;
+  border: 0;
+}
+.landing .hero.home {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 110px 6% 70px;
+  border: 0;
+  overflow: hidden;
+  background: #080808;
+}
+.home-video,.home-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+.home-video {
+  object-fit: cover;
+}
+.home-shade {
+  background: linear-gradient(180deg,#0005,#0004 35%,#0007);
+}
+.home-content {
+  position: relative;
+  text-align: center;
+}
+.landing .outline {
+  background: #0005;
+  border-color: #fff9;
+}
+.landing .home h1 {
+  text-shadow: 0 2px 24px #0008;
+}
+.landing .actions {
+  margin-top: 24px;
+}
+@media(max-width:700px) {
+  .landing .hero.home {
+    padding: 90px 5% 50px;
+  }
+}
+/* Affiche RIFFLE : conserver les proportions de l’image originale. */
+#riffle-details .poster {
+  aspect-ratio: 2480/3508;
+  background: #080808;
+  padding: 0;
+}
+#riffle-details .poster img {
+  object-fit: contain;
+}
+/* Vidéos de coulisses uniquement. */
+#stills .behind-card {
+  min-width: 0;
+  background: #131313;
+  border: 1px solid #333;
+  overflow: hidden;
+}
+#stills .behind-frame {
+  aspect-ratio: 16/9;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #080808;
+}
+#stills video {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+  display: block;
+}
+#stills .behind-empty {
+  font-size: 12px;
+  color: #aaa;
+  text-align: center;
+  padding: 12px;
+}
+#stills h3 {
+  font-size: 22px;
+  padding: 12px 16px;
+  margin: 0;
+}
+.service-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+.service-media video,
+.service-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Services : emplacement de secours et cadrage des médias. */
+.service-media {
+  padding: 0;
+  min-width: 0;
+}
+.service-media > span {
+  padding: 16px;
+}
+
+
+/* ========== CONTACT — présentation directe et réseaux sociaux ========== */
+.contact-direct .contact-title {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+.contact-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--red);
+  background: var(--red);
+  color: #fff;
+  padding: 10px 18px;
+  min-height: 44px;
+  text-decoration: none;
+  transition: background var(--duration);
+}
+.contact-socials a:hover {
+  background: #a71928;
+  color: #fff;
+}
+
+/* PIED DE PAGE — Instagram reste un lien textuel simple. */
+.contact-footer .contact-social-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+}
+.contact-footer .contact-social-link:hover {
+  color: var(--red);
+}
