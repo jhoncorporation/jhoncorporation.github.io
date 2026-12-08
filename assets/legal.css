@@ -1,0 +1,14 @@
+/* ========== PAGES LÉGALES : lecture et mise en page ========== */
+.legal-page { max-width: 1050px; margin: auto; padding: 65px 7%; }
+.legal-page h1 { font-size: clamp(42px, 7vw, 82px); overflow-wrap: anywhere; }
+.legal-page h2 { font-size: clamp(26px, 4vw, 38px); margin-top: 40px; }
+.legal-page p, .legal-page li { max-width: 800px; color: var(--muted); }
+.legal-page a, .privacy-link { text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+footer a.legal:hover, .home-legal a:hover { color: #ed5967; }
+/* ACCUEIL — liens discrets sur le visuel, sans ajouter de section */
+.home-legal { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 20px; font-size: 11px; color: #fff; text-shadow: 0 1px 5px #000; }
+
+/* Pages légales : éviter que le menu fixe masque le titre. */
+.legal-page { padding-top: 120px; }
+.home-legal { z-index: 1; }
+.home-legal a { color: #fff; }

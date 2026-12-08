@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+
+  <!-- PARAMÈTRES DE LA PAGE — titre, référencement et fichiers CSS/JS -->
+  <head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <meta content="J-Corporation ASBL — Production audiovisuelle belge : Mentions légales." name="description"/>
+    <title>Mentions légales | J-Corporation</title>
+    <link href="assets/media/logo-jcorp.webp" rel="icon" type="image/webp"/>
+    <link href="assets/style.css" rel="stylesheet"/>
+    <link href="assets/legal.css" rel="stylesheet"/>
+    <script defer="" src="assets/config.js"></script>
+    <script defer="" src="assets/site.js"></script>
+  </head>
+  <body>
+
+    <!-- ÉCRAN DE CHARGEMENT — logo -->
+    <div aria-hidden="true" class="loader">
+      <span>J<em>-</em>CORPORATION</span>
+    </div>
+    <a class="skip" href="#main">Aller au contenu</a>
+
+    <!-- MENU PRINCIPAL — liens de navigation sur ordinateur -->
+    <nav class="nav">
+      <a class="brand" href="index.html">J<em>-</em>CORPORATION</a>
+      <div class="links">
+        <a href="index.html">Accueil</a>
+        <a href="a-propos.html">À propos</a>
+        <a href="services.html">Nos services</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="productions.html">Nos productions</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <button aria-expanded="false" aria-label="Ouvrir le menu" class="mobile">☰</button>
+    </nav>
+
+    <!-- MENU MOBILE — navigation sur smartphone -->
+    <dialog class="drawer">
+      <button aria-label="Fermer" class="close">×</button>
+      <a class="brand" href="index.html">J<em>-</em>CORPORATION</a>
+      <a href="index.html">Accueil</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="services.html">Nos services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="productions.html">Nos productions</a>
+      <a href="contact.html">Contact</a>
+    </dialog>
+
+    <!-- CONTENU PRINCIPAL DE LA PAGE -->
+    <main id="main">
+      <section class="legal-page">
+        <div class="eyebrow">J-Corporation / Informations légales</div>
+        <h1>MENTIONS <em>LÉGALES.</em></h1>
+        <h2>1. Éditeur du site</h2>
+        <p>J-Corporation ASBL — Association sans but lucratif<br>
+          Rue de la Glacière 16, 1060 Saint-Gilles, Belgique<br>
+          Numéro d’entreprise : 1024.380.475<br>
+          RPM : Bruxelles</p>
+        <!-- À VÉRIFIER : juridiction RPM exacte et siège officiel à la BCE avant validation définitive. -->
+        <p>Responsable du site : Jonathan Mpoyi<br>
+          E-mail : <a href="mailto:the.jhon.corporation@gmail.com">the.jhon.corporation@gmail.com</a><br>
+          Site : <a href="https://jhoncorporation.github.io/">jhoncorporation.github.io</a></p>
+        <h2>2. Hébergement</h2>
+        <p>Le site est hébergé par GitHub Pages, un service de GitHub, Inc. : <a href="https://github.com/">github.com</a>.</p>
+        <h2>3. Propriété intellectuelle</h2>
+        <p>Les textes, photographies, vidéos, logos, créations graphiques et productions audiovisuelles présentés sur ce site sont protégés par les droits de propriété intellectuelle de la J-Corporation ASBL ou de leurs titulaires respectifs. Toute reproduction, modification ou exploitation nécessite l’autorisation préalable du titulaire des droits, sauf exception prévue par la législation applicable.</p>
+        <h2>4. Responsabilité</h2>
+        <p>La J-Corporation ASBL veille à fournir des informations exactes et actualisées sur son site. Elle se réserve le droit de modifier ses contenus et ses prestations. Le site peut contenir des liens vers des plateformes externes soumises à leurs propres conditions d’utilisation.</p>
+        <h2>5. Contact</h2>
+        <p>Pour toute question relative au site ou à son contenu, contactez la J-Corporation ASBL par e-mail ou via la <a href="contact.html">page Contact</a>.</p>
+        <p><a href="confidentialite.html">Consulter la politique de confidentialité</a></p>
+      </section>
+    </main>
+
+    <!-- PIED DE PAGE — coordonnées, réseaux sociaux et mentions légales -->
+    <footer >
+      <strong class="footer-brand">J-CORPORATION ASBL</strong>
+      <span>Bruxelles • Belgique</span>
+      <a class="contact-social-link" href="https://www.instagram.com/j_corporation/">Instagram</a>
+      <a class="legal" href="mentions-legales.html">Mentions légales</a>
+      <a class="legal" href="confidentialite.html">Confidentialité</a>
+      <span>© J-Corporation</span>
+    </footer>
+
+    <!-- LECTEUR IMMERSIF — fenêtre vidéo, photo et informations -->
+    <dialog class="media-dialog">
+      <div class="modal-head">
+        <h3></h3>
+        <button aria-label="Fermer" class="close">×</button>
+      </div>
+      <div class="modal-content"></div>
+      <div class="modal-controls" hidden="">
+        <button class="outline prev">← Précédent</button>
+        <button class="outline next">Suivant →</button>
+      </div>
+    </dialog>
+  </body>
+</html>
