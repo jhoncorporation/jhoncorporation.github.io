@@ -77,6 +77,46 @@ window.JCORP = {
     // ========== 11 — PORTFOLIO : catégories, miniatures et médias ========== //
     projects: [
         {
+            title: 'Demo reel 2026',
+            category: 'Prod',
+            type: 'video',
+            thumbnail: 'assets/media/showreelPoster.png',
+            media: 'https://www.youtube.com/embed/qqGNhWxBrsY',
+            description: '',
+            client: '',
+            year: '2026'
+        },
+		{
+            title: 'Playground EP 1',
+            category: 'Prod',
+            type: 'video',
+            thumbnail: 'assets/media/ep sans.png',
+            media: 'https://www.youtube.com/embed/QuFzx_jfYko&t',
+            description: '',
+            client: '',
+            year: '2026'
+        },
+        {
+            title: 'Clip musical 01',
+            category: 'Clips',
+            type: 'video',
+            thumbnail: 'assets/media/clip-01.jpg',
+            media: 'https://www.youtube.com/embed/Vk8AQclhGTY?si=SGGNcF5FIYFI1oUv',
+            description: '',
+            client: '',
+            year: '2026'
+        },
+        {
+            title: 'Événement 01',
+            category: 'Now and Forever film - Wedding',
+            type: 'video',
+            thumbnail: 'assets/media/event-01.jpg',
+            media: 'https://www.youtube.com/embed/uuzpCf0wLFA',
+            description: '',
+            client: '',
+            year: '2026'
+        },
+        {
             title: 'Publicité 01',
             category: 'Publicités',
             type: 'video',
@@ -87,41 +127,11 @@ window.JCORP = {
             year: '2026'
         },
         {
-            title: 'Clip musical 01',
-            category: 'Clips',
-            type: 'video',
-            thumbnail: 'assets/media/clip-01.jpg',
-            media: 'https://www.youtube.com/embed/ID_VIDEO',
-            description: '',
-            client: '',
-            year: '2026'
-        },
-        {
-            title: 'Événement 01',
-            category: 'Événements',
-            type: 'video',
-            thumbnail: 'assets/media/event-01.jpg',
-            media: 'https://www.youtube.com/embed/ID_VIDEO',
-            description: '',
-            client: '',
-            year: '2026'
-        },
-        {
-            title: 'Photographie 01',
-            category: 'Photographies',
-            type: 'photo',
-            thumbnail: 'assets/media/photo-01.jpg',
-            media: 'assets/media/photo-01.jpg',
-            description: '',
-            client: '',
-            year: '2026'
-        },
-        {
             title: 'RIFFLE',
             category: 'Fiction',
             type: 'video',
             thumbnail: 'assets/media/riffle-banner.jpg',
-            media: 'https://www.youtube.com/embed/CJlY6nMi4Sg',
+            media: 'https://www.youtube.com/embed/QuFzx_jfYko&t',
             description: 'Série originale de la J-Corporation.',
             client: 'J-Corporation',
             year: ''

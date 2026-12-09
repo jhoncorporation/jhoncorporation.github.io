@@ -174,7 +174,7 @@ const colors = [
 const filters = $('.filters');
 if (filters) {
     const cats = [
-        'Tous', 'Publicités', 'Clips', 'Événements', 'Photographies', 'Fiction'
+        'Tous', 'Publicités', 'Clips', 'Événements', 'Photographies', 'Fiction', 'Prod'
     ], initial = Number(filters.dataset.portfolio), works = $('.works');
     let active = 'Tous', limit = initial, current = 0;
     const list = () => (cfg.projects || []).filter(p => active === 'Tous' || p.category === active);
