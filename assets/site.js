@@ -46,6 +46,7 @@ function show(title, description = '', url = '', type = 'video') {
         else {
             node = el('video');
             node.src = url;
+            node.setAttribute('aria-label', title);
             node.controls = true;
             node.playsInline = true;
         }
@@ -69,6 +70,49 @@ for (const d of [
     });
 
 // ========== 04 — AFFICHAGE DES IMAGES : fonction commune ========== //
+// Dimensions des images existantes : limiter les décalages de mise en page.
+const seoImageSizes = {
+    "assets/media/backstage.jpg": [
+        1600,
+        1200
+    ],
+    "assets/media/riffle-banner.jpg": [
+        1920,
+        1080
+    ],
+    "assets/media/logo-jcorp.webp": [
+        1181,
+        1181
+    ],
+    "assets/media/showreelPoster.png": [
+        3840,
+        2160
+    ],
+    "assets/media/service-photo.jpg": [
+        1280,
+        720
+    ],
+    "assets/media/logo - jcorp color.png": [
+        1181,
+        1181
+    ],
+    "assets/media/riffle-logo.png": [
+        1181,
+        1181
+    ],
+    "assets/media/riffle-poster.jpg": [
+        2480,
+        3508
+    ],
+    "assets/media/jhon.JPG": [
+        2160,
+        2880
+    ],
+    "assets/media/pub-01.png": [
+        1920,
+        1080
+    ]
+};
 function putImage(node, url, alt) {
     if (!node || !url)
         return;
@@ -76,6 +120,9 @@ function putImage(node, url, alt) {
     img.src = url;
     img.alt = alt;
     img.loading = 'lazy';
+    if (seoImageSizes[url]) {
+        [img.width, img.height] = seoImageSizes[url];
+    }
     node.append(img);
     const label = $('span', node);
     if (label)
@@ -99,7 +146,7 @@ $$('.riffle').forEach(n => {
         $('.media-label', n).hidden = true;
     }
 });
-putImage($('.poster'), cfg.rifflePoster, 'Affiche RIFFLE');
+putImage($('.poster'), cfg.rifflePoster, 'Affiche officielle de la série RIFFLE');
 $$('[data-media]').forEach(b => b.onclick = () => {
     switch (b.dataset.media) {
         case 'showreel':
@@ -173,7 +220,7 @@ if (filters) {
             t.append(el('span', 'play', p.type === 'photo' ? '+' : '▷'));
             f.append(t);
             const info = el('div', 'info');
-            info.append(el('small', '', p.category), el('h3', '', p.title), el('p', '', p.demo ? 'Exemple provisoire' : p.media ? '' : 'Média à intégrer'));
+            info.append(el('small', '', p.category), el('h2', '', p.title), el('p', '', p.demo ? 'Exemple provisoire' : p.media ? '' : 'Média à intégrer'));
             b.append(f, info);
             b.onclick = () => open(i);
             works.append(b);
@@ -210,7 +257,7 @@ if (team) {
     for (const p of cfg.team || []) {
         const c = el('article', 'card'), n = el('div', 'placeholder portrait');
         n.append(el('span', '', 'Portrait à intégrer'));
-        putImage(n, p.image, p.name);
+        putImage(n, p.image, `Portrait de ${p.name} — ${p.role}`);
         c.append(n, el('h3', '', p.name), el('p', '', p.role));
         team.append(c);
     }

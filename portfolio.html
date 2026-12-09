@@ -5,12 +5,62 @@
   <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width,initial-scale=1" name="viewport"/>
-    <meta content="J-Corporation ASBL — Production audiovisuelle belge : Portfolio." name="description"/>
-    <title>Portfolio | J-Corporation</title>
+    <meta content="Découvrez les réalisations audiovisuelles de la J-Corporation : films publicitaires, clips musicaux, événements, photographies et fictions." name="description"/>
+    <title>Portfolio et réalisations audiovisuelles | J-Corporation</title>
+    <link rel="canonical" href="https://jhoncorporation.github.io/portfolio.html"/>
     <link href="assets/media/logo-jcorp.webp" rel="icon" type="image/webp"/>
     <link href="assets/style.css" rel="stylesheet"/>
+    <link href="assets/seo.css" rel="stylesheet"/>
     <script defer="" src="assets/config.js"></script>
     <script defer="" src="assets/site.js"></script>
+    <!-- SEO — données structurées Schema.org -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://jhoncorporation.github.io/portfolio.html#webpage",
+          "url": "https://jhoncorporation.github.io/portfolio.html",
+          "name": "Portfolio et réalisations audiovisuelles | J-Corporation",
+          "description": "Découvrez les réalisations audiovisuelles de la J-Corporation : films publicitaires, clips musicaux, événements, photographies et fictions.",
+          "inLanguage": "fr",
+          "isPartOf": {
+            "@id": "https://jhoncorporation.github.io/#website"
+          },
+          "publisher": {
+            "@id": "https://jhoncorporation.github.io/#organization"
+          },
+          "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "Publicité 01",
+                  "image": "https://jhoncorporation.github.io/assets/media/pub-01.png",
+                  "url": "https://www.youtube.com/watch?v=CivEjcAK5D0"
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                  "@type": "CreativeWork",
+                  "name": "RIFFLE",
+                  "image": "https://jhoncorporation.github.io/assets/media/riffle-banner.jpg",
+                  "description": "Série originale de la J-Corporation.",
+                  "url": "https://jhoncorporation.github.io/productions.html"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
 

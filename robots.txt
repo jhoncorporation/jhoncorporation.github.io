@@ -1,0 +1,9 @@
+# J-Corporation ASBL
+# Autorisation d’exploration du site
+
+User-agent: *
+Allow: /
+
+# Emplacement du sitemap
+
+Sitemap: https://jhoncorporation.github.io/sitemap.xml
