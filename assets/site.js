@@ -72,61 +72,103 @@ for (const d of [
 // ========== 04 — AFFICHAGE DES IMAGES : fonction commune ========== //
 // Dimensions des images existantes : limiter les décalages de mise en page.
 const seoImageSizes = {
-    "assets/media/backstage.jpg": [
-        1600,
-        1200
+    "assets/media/showreelPoster.png": [
+        3840,
+        2160
+    ],
+    "assets/media/ep sans.png": [
+        1920,
+        1080
+    ],
+    "assets/media/ep-sans.webp": [
+        1200,
+        675
+    ],
+    "assets/media/pub-01.png": [
+        1920,
+        1080
     ],
     "assets/media/riffle-banner.jpg": [
         1920,
         1080
     ],
-    "assets/media/logo-jcorp.webp": [
+    "assets/media/riffle-logo.png": [
         1181,
         1181
     ],
-    "assets/media/showreelPoster.png": [
-        3840,
-        2160
+    "assets/media/backstage.jpg": [
+        1600,
+        1200
     ],
     "assets/media/service-photo.jpg": [
         1280,
         720
     ],
+    "assets/media/riffle-banner.webp": [
+        1920,
+        1080
+    ],
+    "assets/media/showreelPoster.webp": [
+        1200,
+        675
+    ],
+    "assets/media/riffle-poster.webp": [
+        1200,
+        1697
+    ],
     "assets/media/logo - jcorp color.png": [
         1181,
         1181
     ],
-    "assets/media/riffle-logo.png": [
-        1181,
-        1181
+    "assets/media/clip-01.JPG": [
+        1333,
+        745
     ],
     "assets/media/riffle-poster.jpg": [
         2480,
         3508
     ],
+    "assets/media/event-01.JPG": [
+        1326,
+        741
+    ],
+    "assets/media/pub-01.webp": [
+        1200,
+        675
+    ],
+    "assets/media/logo-jcorp.webp": [
+        1181,
+        1181
+    ],
     "assets/media/jhon.JPG": [
         2160,
         2880
-    ],
-    "assets/media/pub-01.png": [
-        1920,
-        1080
     ]
 };
-function putImage(node, url, alt) {
+// Affiche une image et conserve le texte de remplacement si le fichier manque.
+// priority = true uniquement pour les visuels visibles en haut de page.
+function putImage(node, url, alt, priority = false) {
     if (!node || !url)
         return;
     const img = el('img');
-    img.src = url;
     img.alt = alt;
-    img.loading = 'lazy';
+    img.loading = priority ? 'eager' : 'lazy';
+    img.decoding = 'async';
+    if (priority) img.fetchPriority = 'high';
     if (seoImageSizes[url]) {
         [img.width, img.height] = seoImageSizes[url];
     }
-    node.append(img);
     const label = $('span', node);
-    if (label)
-        label.hidden = true;
+    img.addEventListener('load', () => {
+        if (label) label.hidden = true;
+    });
+    img.addEventListener('error', () => {
+        img.hidden = true;
+        if (label) label.hidden = false;
+        console.warn('Image introuvable :', url);
+    });
+    node.append(img);
+    img.src = url;
     return img;
 }
 
@@ -177,7 +219,14 @@ if (filters) {
         'Tous', 'Publicités', 'Clips', 'Événements', 'Photographies', 'Fiction', 'Prod'
     ], initial = Number(filters.dataset.portfolio), works = $('.works');
     let active = 'Tous', limit = initial, current = 0;
-    const list = () => (cfg.projects || []).filter(p => active === 'Tous' || p.category === active);
+    // Le libellé Wedding personnalisé reste visible sur la carte, et le filtre
+    // Événements permet également de retrouver ce projet.
+    const list = () => (cfg.projects || []).filter(p =>
+        active === 'Tous' ||
+        p.category === active ||
+        (active === 'Événements' && p.category === 'Now and Forever film - Wedding')
+    );
+    // Ouvre le projet sélectionné dans le lecteur, sans charger YouTube avant le clic.
     function open(i) {
         const p = list()[i];
         if (!p)
@@ -200,6 +249,7 @@ if (filters) {
         if (e.key === 'ArrowLeft')
             open(current - 1);
     });
+    // Reconstruit les filtres et les cartes après chaque sélection.
     function render() {
         filters.replaceChildren();
         for (const cat of cats) {
@@ -216,7 +266,7 @@ if (filters) {
         list().slice(0, limit).forEach((p, i) => {
             const b = el('button', 'work'), f = el('div', 'frame'), t = el('div', 'thumb');
             t.style.background = 'radial-gradient(ellipse at 70% 30%,' + colors[i % colors.length] + ',#141414 80%)';
-            putImage(t, p.thumbnail || (p.type === 'photo' ? p.media : ''), p.title);
+            putImage(t, p.thumbnail || (p.type === 'photo' ? p.media : ''), p.title, i === 0);
             t.append(el('span', 'play', p.type === 'photo' ? '+' : '▷'));
             f.append(t);
             const info = el('div', 'info');
@@ -278,9 +328,21 @@ if (originals) {
         originals.append(card);
     }
 }
-;
 
 // ========== 10 — COULISSES : lecteurs MP4 ========== //
+// Ne pas attribuer src avant que la vidéo approche de l'écran.
+// preload=none évite de télécharger la vidéo entière avant sa lecture.
+// Les contrôles et la lecture manuelle de la version actuelle restent inchangés.
+const videoObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries, observer) => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            const video = entry.target;
+            video.src = video.dataset.src;
+            observer.unobserve(video);
+        }
+    }, { rootMargin: '250px 0px' })
+    : null;
 const stills = $('#stills');
 if (stills) {
     for (const p of cfg.stills || []) {
@@ -290,7 +352,7 @@ if (stills) {
             const video = el('video');
             video.controls = true;
             video.playsInline = true;
-            video.preload = 'metadata';
+            video.preload = 'none';
             video.setAttribute('aria-label', p.title);
             if (p.image)
                 video.poster = p.image;
@@ -304,8 +366,10 @@ if (stills) {
                         other.pause();
                 });
             });
-            video.src = p.video;
+            video.dataset.src = p.video;
             frame.append(video);
+            if (videoObserver) videoObserver.observe(video);
+            else video.src = p.video;
         }
         else {
             frame.append(el('span', 'behind-empty', 'Vidéo à intégrer'));

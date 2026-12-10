@@ -1,4 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;500;600;700&display=swap');
+/* J-CORPORATION — FEUILLE DE STYLE PRINCIPALE
+   Modifier les variables :root pour changer les couleurs globales.
+   Les sections numérotées ci-dessous servent de repères dans Notepad++.
+   Les polices Google Fonts sont chargées dans le <head> de chaque page.
+   Les règles SEO et légales sont dans seo.css et legal.css. */
 
 /* ========== 01 — IDENTITÉ VISUELLE : couleurs, fonds et variables ========== */
 :root {

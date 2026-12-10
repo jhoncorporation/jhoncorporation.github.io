@@ -9,8 +9,16 @@
     <title>RIFFLE et productions originales belges | J-Corporation</title>
     <link rel="canonical" href="https://jhoncorporation.github.io/productions.html"/>
     <link href="assets/media/logo-jcorp.webp" rel="icon" type="image/webp"/>
+    <!-- POLICES — connexion anticipée, chargement parallèle avec le CSS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&amp;family=Montserrat:wght@400;500;600;700&amp;display=swap"/>
+    <!-- DESIGN — styles communs à toutes les pages -->
     <link href="assets/style.css" rel="stylesheet"/>
+    <!-- PERFORMANCE — priorité au visuel principal RIFFLE -->
+    <link rel="preload" as="image" href="assets/media/riffle-banner.webp" fetchpriority="high"/>
     <script defer="" src="assets/config.js"> </script>
+    <!-- Moteur commun : menus, médias et interactions (ne pas inverser les scripts) -->
     <script defer="" src="assets/site.js"> </script>
     <!-- SEO — données structurées Schema.org -->
     <script type="application/ld+json">
@@ -49,7 +57,7 @@
             "@type": "Country",
             "name": "Belgique"
           },
-          "image": "https://jhoncorporation.github.io/assets/media/riffle-poster.jpg",
+          "image": "https://jhoncorporation.github.io/assets/media/riffle-poster.webp",
           "description": "Après le meurtre de sa femme, un agent secret laissé pour compte décide de faire justice lui-même. Sans piste, il élimine les criminels pour être sûr d’éliminer le bon.",
           "url": "https://jhoncorporation.github.io/productions.html",
           "subjectOf": {
