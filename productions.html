@@ -17,9 +17,22 @@
     <link href="assets/style.css" rel="stylesheet"/>
     <!-- PERFORMANCE — priorité au visuel principal RIFFLE -->
     <link rel="preload" as="image" href="assets/media/riffle-banner.webp" fetchpriority="high"/>
-    <script defer="" src="assets/config.js"> </script>
-    <!-- Moteur commun : menus, médias et interactions (ne pas inverser les scripts) -->
-    <script defer="" src="assets/site.js"> </script>
+    <!-- CLS — Réserver la hauteur du menu avant l’insertion du logo.
+         La hauteur de 44 px correspond au logo défini dans style.css. -->
+    <style>
+      .nav .brand {
+        min-height: 44px;
+      }
+    </style>
+
+    <!-- CLS — Initialiser le logo, l’affiche et les grilles de productions
+         avant le premier affichage dans les navigateurs compatibles.
+         defer conserve l’ordre des scripts et attend l’analyse du HTML.
+         blocking="render" limite les déplacements à l’apparition des cartes.
+         Les vidéos restent en chargement différé et en lecture manuelle.
+         Pour modifier les productions, utiliser assets/config.js. -->
+    <script defer blocking="render" src="assets/config.js"></script>
+    <script defer blocking="render" src="assets/site.js"></script>
     <!-- SEO — données structurées Schema.org -->
     <script type="application/ld+json">
     {
