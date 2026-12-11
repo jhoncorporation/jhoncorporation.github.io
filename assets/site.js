@@ -145,9 +145,38 @@ const seoImageSizes = {
         2880
     ]
 };
+// ========== MINIATURES ADAPTATIVES DU PORTFOLIO ========== //
+// Les originaux restent dans config.js et servent de solution de repli.
+// Pour un nouveau projet, ajouter ici les variantes WebP 400 et 800 px si disponibles.
+const portfolioSrcsets = {
+    "assets/media/showreelPoster.webp": "assets/media/portfolio/showreelPoster-400.webp 400w, assets/media/portfolio/showreelPoster-800.webp 800w",
+    "assets/media/ep-sans.webp": "assets/media/portfolio/ep-sans-400.webp 400w, assets/media/portfolio/ep-sans-800.webp 800w",
+    "assets/media/clip-01.JPG": "assets/media/portfolio/clip-01-400.webp 400w, assets/media/portfolio/clip-01-800.webp 800w",
+    "assets/media/event-01.JPG": "assets/media/portfolio/event-01-400.webp 400w, assets/media/portfolio/event-01-800.webp 800w",
+    "assets/media/pub-01.webp": "assets/media/portfolio/pub-01-400.webp 400w, assets/media/portfolio/pub-01-800.webp 800w",
+    "assets/media/riffle-banner.webp": "assets/media/portfolio/riffle-banner-400.webp 400w, assets/media/portfolio/riffle-banner-800.webp 800w",
+    "assets/media/logo-jcorp.webp": "assets/media/portfolio/logo-jcorp-200.webp 200w, assets/media/portfolio/logo-jcorp-400.webp 400w"
+};
+// Largeur réelle approximative des cartes : 1 colonne <= 380 px,
+// 2 colonnes <= 700 px, puis 3 colonnes. Le navigateur tient compte du DPR.
+const portfolioSizes = '(max-width: 380px) 90vw, (max-width: 700px) 43vw, 28vw';
+function adaptivePortfolioImage(img, url, sizes) {
+    if (!portfolioSrcsets[url]) return;
+    img.sizes = sizes;
+    img.srcset = portfolioSrcsets[url];
+    // En cas de variante absente, revenir au fichier original sans boucle.
+    img.addEventListener('error', () => {
+        img.removeAttribute('srcset');
+        img.removeAttribute('sizes');
+        img.src = url;
+        img.hidden = false;
+        img.dataset.variantFallback = 'true';
+    }, { once: true });
+}
+
 // Affiche une image et conserve le texte de remplacement si le fichier manque.
 // priority = true uniquement pour les visuels visibles en haut de page.
-function putImage(node, url, alt, priority = false) {
+function putImage(node, url, alt, priority = false, adaptive = false) {
     if (!node || !url)
         return;
     const img = el('img');
@@ -159,10 +188,15 @@ function putImage(node, url, alt, priority = false) {
         [img.width, img.height] = seoImageSizes[url];
     }
     const label = $('span', node);
+    if (adaptive) adaptivePortfolioImage(img, url, portfolioSizes);
     img.addEventListener('load', () => {
         if (label) label.hidden = true;
     });
     img.addEventListener('error', () => {
+        if (img.dataset.variantFallback === 'true') {
+            delete img.dataset.variantFallback;
+            return;
+        }
         img.hidden = true;
         if (label) label.hidden = false;
         console.warn('Image introuvable :', url);
@@ -176,6 +210,10 @@ function putImage(node, url, alt, priority = false) {
 if (cfg.logo) {
     document.querySelectorAll('.brand, .loader, .footer-brand').forEach(b => {
         const img = el('img');
+        // Variantes du logo uniquement sur le Portfolio ; autres pages inchangées.
+        if ($('.filters')) {
+            adaptivePortfolioImage(img, cfg.logo, b.classList.contains('loader') ? '(max-width: 700px) 175px, 100px' : '44px');
+        }
         img.src = cfg.logo;
         img.alt = '';
         img.className = 'official-logo';
@@ -266,7 +304,7 @@ if (filters) {
         list().slice(0, limit).forEach((p, i) => {
             const b = el('button', 'work'), f = el('div', 'frame'), t = el('div', 'thumb');
             t.style.background = 'radial-gradient(ellipse at 70% 30%,' + colors[i % colors.length] + ',#141414 80%)';
-            putImage(t, p.thumbnail || (p.type === 'photo' ? p.media : ''), p.title, i === 0);
+            putImage(t, p.thumbnail || (p.type === 'photo' ? p.media : ''), p.title, i === 0, true);
             t.append(el('span', 'play', p.type === 'photo' ? '+' : '▷'));
             f.append(t);
             const info = el('div', 'info');

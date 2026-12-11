@@ -1,0 +1,11 @@
+/* ========== PORTFOLIO — OPTIMISATION MOBILE ========== */
+/* Ne concerne que le Portfolio. Les animations des autres pages restent intactes. */
+@media (max-width: 700px) {
+    /* La première section est déjà visible : ne pas masquer le H1 pendant 700 ms.
+       Les sections suivantes conservent leur animation d'apparition. */
+    .js .portfolio-page .portfolio-gallery.reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

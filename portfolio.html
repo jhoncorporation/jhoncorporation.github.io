@@ -16,12 +16,13 @@
     <!-- DESIGN — styles communs à toutes les pages -->
     <link href="assets/style.css" rel="stylesheet"/>
     <link href="assets/seo.css" rel="stylesheet"/>
-	
+    <!-- Styles spécifiques au Portfolio : affichage immédiat sur mobile. -->
+    <link href="assets/portfolio-performance.css" rel="stylesheet"/>
     <!-- CONFIGURATION — données des projets du Portfolio -->
-<script defer blocking="render" src="assets/config.js"></script>
+    <script defer blocking="render" src="assets/config.js"></script>
 
-<!-- MOTEUR — initialisation des éléments avant affichage -->
-<script defer blocking="render" src="assets/site.js"></script>
+    <!-- MOTEUR — initialisation avant affichage : conserver la correction CLS -->
+    <script defer blocking="render" src="assets/site.js"></script>
 	
     <!-- SEO — données structurées Schema.org -->
     <script type="application/ld+json">
@@ -72,7 +73,7 @@
     }
     </script>
   </head>
-  <body>
+  <body class="portfolio-page">
 
     <!-- ÉCRAN DE CHARGEMENT — logo -->
     <div aria-hidden="true" class="loader">
@@ -110,7 +111,7 @@
     <main id="main">
 
       <!-- PORTFOLIO — catégories, galerie et bouton Voir plus (contenus dans config.js) -->
-      <section class="">
+      <section class="portfolio-gallery">
         <h1>NOS <em>RÉALISATIONS.</em></h1>
         <div class="filters" data-portfolio="9"></div>
         <p aria-live="polite" class="count"></p>
