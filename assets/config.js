@@ -150,10 +150,10 @@ window.JCORP = {
             year: '2026'
         },
         {
-            title: 'RIFFLE',
-            category: 'Fiction',
+            title: 'Masterclass',
+            category: 'Prod',
             type: 'video',
-            thumbnail: 'assets/media/riffle-banner.webp',
+            thumbnail: 'assets/media/riffle-banner.jpg',
             media: 'https://www.youtube.com/embed/vzCJhC4It-E',
             description: 'Série originale de la J-Corporation.',
             client: 'J-Corporation',
