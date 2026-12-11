@@ -154,7 +154,7 @@ window.JCORP = {
             category: 'Fiction',
             type: 'video',
             thumbnail: 'assets/media/riffle-banner.webp',
-            media: 'https://www.youtube.com/embed/QuFzx_jfYko',
+            media: ',
             description: 'Série originale de la J-Corporation.',
             client: 'J-Corporation',
             year: ''
